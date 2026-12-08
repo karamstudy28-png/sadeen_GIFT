@@ -1,0 +1,1932 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sadeen — Nocturnal Celestial Garden</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #070b19;
+            --bg-mid: #0d142b;
+            --bg-bot: #050812;
+            --accent-primary: #c8b6ff;
+            --accent-gold: #f3d59b;
+            --accent-ivory: #f8f9fa;
+            --accent-sky: #93c5fd;
+            --glass-bg: rgba(13, 20, 43, 0.72);
+            --glass-border: rgba(200, 182, 255, 0.24);
+        }
+
+        body.theme-aurora {
+            --bg-top: #06131c;
+            --bg-mid: #0c2231;
+            --bg-bot: #040b11;
+            --accent-primary: #99f6e4;
+            --accent-gold: #fde68a;
+            --glass-bg: rgba(12, 34, 49, 0.74);
+            --glass-border: rgba(153, 246, 228, 0.25);
+        }
+
+        body.theme-mist {
+            --bg-top: #0c0e1d;
+            --bg-mid: #171b33;
+            --bg-bot: #070812;
+            --accent-primary: #bfdbfe;
+            --accent-gold: #e2e8f0;
+            --glass-bg: rgba(23, 27, 51, 0.74);
+            --glass-border: rgba(191, 219, 254, 0.25);
+        }
+
+        body.theme-gold {
+            --bg-top: #141008;
+            --bg-mid: #241c0e;
+            --bg-bot: #090704;
+            --accent-primary: #fde68a;
+            --accent-gold: #f59e0b;
+            --glass-bg: rgba(36, 28, 14, 0.74);
+            --glass-border: rgba(253, 230, 138, 0.26);
+        }
+
+        body.theme-rose {
+            --bg-top: #130b1a;
+            --bg-mid: #22132e;
+            --bg-bot: #08040c;
+            --accent-primary: #e9d5ff;
+            --accent-gold: #f3d59b;
+            --glass-bg: rgba(34, 19, 46, 0.74);
+            --glass-border: rgba(233, 213, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 32%, var(--bg-mid) 0%, var(--bg-top) 58%, var(--bg-bot) 100%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--accent-ivory);
+            touch-action: none;
+            transition: background 0.8s ease;
+        }
+
+        #gardenCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            cursor: grab;
+        }
+
+        #gardenCanvas:active {
+            cursor: grabbing;
+        }
+
+        /* Crescent Moon */
+        .crescent-moon {
+            position: fixed;
+            top: 22px;
+            right: 24px;
+            left: auto;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            box-shadow: -11px 8px 0 0 var(--accent-gold), -11px 8px 26px rgba(243, 213, 155, 0.35);
+            transform: rotate(-18deg);
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.88;
+            animation: moonDrift 8s ease-in-out infinite;
+        }
+
+        @keyframes moonDrift {
+            0%, 100% { transform: rotate(-18deg) translateY(0px); }
+            50% { transform: rotate(-15deg) translateY(-5px); }
+        }
+
+        /* Sleek Unified Top Hub Trigger */
+        .hub-trigger-wrap {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hub-trigger-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            color: var(--accent-ivory);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .hub-trigger-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--accent-gold);
+            background: rgba(20, 31, 64, 0.88);
+        }
+
+        .hub-trigger-btn:active {
+            transform: scale(0.96);
+        }
+
+        .hub-trigger-btn .hub-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            box-shadow: 0 0 8px var(--accent-gold);
+        }
+
+        .hub-quick-note-btn {
+            background: linear-gradient(135deg, rgba(243, 213, 155, 0.2), rgba(200, 182, 255, 0.2));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(243, 213, 155, 0.48);
+            color: #fef3c7;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 9px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .hub-quick-note-btn:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, rgba(243, 213, 155, 0.3), rgba(200, 182, 255, 0.28));
+        }
+
+        /* Unified Slide-Down / Side Control Hub Drawer */
+        .unified-hub-drawer {
+            position: fixed;
+            top: 62px;
+            left: 16px;
+            width: min(350px, calc(100vw - 32px));
+            max-height: calc(100dvh - 82px);
+            overflow-y: auto;
+            background: rgba(10, 16, 34, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 15px 16px;
+            z-index: 26;
+            box-shadow: 0 20px 52px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transform: translateY(-10px) scale(0.97);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .unified-hub-drawer.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .hub-section-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+
+        .hub-dock-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+        }
+
+        .popover-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 8px;
+        }
+
+        .popover-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: var(--accent-gold);
+        }
+
+        .popover-close {
+            background: rgba(255, 255, 255, 0.07);
+            border: none;
+            color: #cbd5e1;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .popover-toggles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .pop-toggle-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 7px 6px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .pop-toggle-btn.active {
+            background: rgba(200, 182, 255, 0.22);
+            border-color: var(--accent-gold);
+            color: #fef3c7;
+            font-weight: 600;
+        }
+
+        .help-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 10px;
+        }
+
+        .help-item {
+            font-size: 0.7rem;
+            line-height: 1.4;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.035);
+            padding: 6px 9px;
+            border-radius: 9px;
+        }
+
+        .help-item strong {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .dock-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--accent-ivory);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.73rem;
+            font-weight: 500;
+            padding: 8px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            white-space: nowrap;
+            transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .dock-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(200, 182, 255, 0.18);
+            border-color: var(--accent-primary);
+        }
+
+        .dock-btn:active {
+            transform: scale(0.96);
+        }
+
+        .dock-btn.boom-btn {
+            background: linear-gradient(135deg, rgba(200, 182, 255, 0.24), rgba(147, 197, 253, 0.22));
+            border-color: rgba(200, 182, 255, 0.45);
+        }
+
+        .dock-btn.active-toggle {
+            background: rgba(200, 182, 255, 0.24);
+            border-color: var(--accent-gold);
+            color: #fef3c7;
+        }
+
+        .dock-tag {
+            font-size: 0.67rem;
+            color: var(--accent-gold);
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        /* Central Glowing Name Emblem */
+        .center-stage {
+            position: fixed;
+            top: 43%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            text-align: center;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .clara-emblem {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.9rem, 12vw, 7.8rem);
+            font-weight: 400;
+            letter-spacing: 2px;
+            line-height: 1.05;
+            background: linear-gradient(135deg, #f8f9fa 0%, var(--accent-primary) 42%, var(--accent-gold) 78%, #93c5fd 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 28px rgba(200, 182, 255, 0.32);
+            animation: shimmerTitle 7s ease-in-out infinite alternate, floatTitle 6s ease-in-out infinite;
+            pointer-events: auto;
+            cursor: pointer;
+            padding: 4px 26px;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .clara-emblem:hover {
+            transform: scale(1.06);
+        }
+
+        .clara-emblem:active {
+            transform: scale(0.97);
+        }
+
+        .clara-subtitle {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(0.65rem, 1.5vw, 0.84rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(200, 182, 255, 0.78);
+            margin-top: -4px;
+        }
+
+        @keyframes shimmerTitle {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes floatTitle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Ground Hill Silhouette */
+        .night-hill {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Three Cute Interactive Cats Stage */
+        .cats-stage {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 155px;
+            z-index: 4;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 6vw;
+        }
+
+        .cat-unit {
+            position: relative;
+            width: clamp(102px, 16vw, 148px);
+            height: clamp(102px, 16vw, 148px);
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cat-unit:hover {
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        .cat-unit:active {
+            transform: scale(0.95);
+        }
+
+        .cat-unit.sleepy-cat {
+            width: clamp(96px, 14.5vw, 134px);
+            height: clamp(82px, 12vw, 112px);
+        }
+
+        .cat-toast {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            background: var(--glass-bg);
+            border: 1px solid rgba(243, 213, 155, 0.45);
+            color: #fef3c7;
+            font-size: 0.72rem;
+            font-weight: 500;
+            padding: 4px 11px;
+            border-radius: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .cat-toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-4px);
+        }
+
+        /* Cat Vector Animations */
+        @keyframes tailSwayA {
+            0%, 100% { transform: rotate(-9deg); }
+            50% { transform: rotate(15deg); }
+        }
+        @keyframes tailSwayB {
+            0%, 100% { transform: rotate(11deg); }
+            50% { transform: rotate(-14deg); }
+        }
+        @keyframes eyeBlink {
+            0%, 46%, 50%, 95%, 100% { transform: scaleY(1); }
+            48%, 97% { transform: scaleY(0.08); }
+        }
+        @keyframes earTwitch {
+            0%, 88%, 100% { transform: rotate(0deg); }
+            91% { transform: rotate(-10deg); }
+            95% { transform: rotate(4deg); }
+        }
+        @keyframes gentleBreathe {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.028); }
+        }
+        @keyframes pawReach {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            50% { transform: rotate(-14deg) translateY(-4px); }
+        }
+
+        .anim-tail-left { transform-origin: 40px 116px; animation: tailSwayA 3.6s ease-in-out infinite; }
+        .anim-tail-right { transform-origin: 110px 116px; animation: tailSwayB 3.9s ease-in-out infinite; }
+        .anim-eyes { transform-origin: center 67px; animation: eyeBlink 5.2s infinite; }
+        .anim-ear { transform-origin: 105px 44px; animation: earTwitch 6.5s infinite; }
+        .anim-breathe { transform-origin: bottom center; animation: gentleBreathe 3.8s ease-in-out infinite; }
+        .anim-paw { transform-origin: 48px 104px; animation: pawReach 3.2s ease-in-out infinite; }
+
+        /* Modals & Drawers */
+        .overlay-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 17, 0.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .overlay-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Friendship Note Card */
+        .note-card {
+            width: 100%;
+            max-width: 440px;
+            background: linear-gradient(165deg, rgba(18, 27, 56, 0.94), rgba(9, 14, 30, 0.97));
+            border: 1px solid rgba(243, 213, 155, 0.38);
+            border-radius: 24px;
+            padding: 28px 24px 24px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            transform: translateY(14px) scale(0.97);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .overlay-backdrop.active .note-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .note-pill {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            background: rgba(243, 213, 155, 0.12);
+            border: 1px solid rgba(243, 213, 155, 0.28);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .note-message {
+            font-size: 1.04rem;
+            line-height: 1.72;
+            color: #f1f5f9;
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            transition: opacity 0.22s ease;
+        }
+
+        .note-sign {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.95rem;
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+        }
+
+        .note-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid rgba(200, 182, 255, 0.32);
+            background: rgba(200, 182, 255, 0.16);
+            color: #f8fafc;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(200, 182, 255, 0.3);
+        }
+
+        .action-btn:active {
+            transform: scale(0.96);
+        }
+
+        .action-btn.secondary {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.16);
+            color: #cbd5e1;
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .setting-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .fps-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(110, 231, 183, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(110, 231, 183, 0.3);
+        }
+
+        .segmented-control {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .seg-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 500;
+            padding: 7px 6px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .seg-btn.active {
+            background: linear-gradient(135deg, rgba(200, 182, 255, 0.28), rgba(243, 213, 155, 0.22));
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .setting-hint {
+            font-size: 0.71rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 640px) {
+            .crescent-moon {
+                width: 30px;
+                height: 30px;
+                top: 16px;
+                right: 16px;
+                box-shadow: -8px 6px 0 0 var(--accent-gold), -8px 6px 18px rgba(243, 213, 155, 0.3);
+            }
+            .hub-trigger-wrap {
+                top: 12px;
+                left: 12px;
+                gap: 6px;
+            }
+            .hub-trigger-btn,
+            .hub-quick-note-btn {
+                padding: 7px 11px;
+                font-size: 0.72rem;
+            }
+            .unified-hub-drawer {
+                top: 52px;
+                left: 12px;
+                max-height: calc(100dvh - 68px);
+            }
+            .center-stage {
+                top: 41%;
+            }
+            .cats-stage {
+                padding: 0 3vw;
+                height: 116px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Crescent Moon -->
+    <div class="crescent-moon"></div>
+
+    <!-- Sleek Top-Left Hub Trigger + Quick Friendship Note Pill -->
+    <div class="hub-trigger-wrap">
+        <button class="hub-trigger-btn" id="utilityToggleBtn" title="Open Taskbar, Customization, Settings & Help">
+            <span class="hub-dot"></span>
+            <span>Menu &amp; Settings</span>
+        </button>
+        <button class="hub-quick-note-btn" id="openFriendshipBtn" title="Read a Friendship Note for Sadeen">
+            ✉ Note
+        </button>
+    </div>
+
+    <!-- Unified Control Hub Drawer (Taskbar + Toys + Settings + Help in One Place) -->
+    <div class="unified-hub-drawer" id="utilityPopover">
+        <div class="popover-header">
+            <span class="popover-title">✦ Garden Hub, Settings &amp; Guide</span>
+            <button class="popover-close" id="utilityCloseBtn" title="Close">&times;</button>
+        </div>
+
+        <div>
+            <div class="hub-section-label">Customization &amp; Toys</div>
+            <div class="hub-dock-grid">
+                <button class="dock-btn" id="cycleThemeBtn">🎨 Sky <span class="dock-tag" id="themeLabel">Lavender</span></button>
+                <button class="dock-btn" id="cycleOrbBtn">🪐 Orb <span class="dock-tag" id="orbLabel">Sphere</span></button>
+                <button class="dock-btn" id="cycleFlowerBtn">🌸 Bloom <span class="dock-tag" id="flowerLabel">Lotus</span></button>
+                <button class="dock-btn boom-btn" id="sparkleBoomBtn">🎆 Sparkle Boom!</button>
+                <button class="dock-btn" id="starBallBtn">🔮 Star Ball</button>
+                <button class="dock-btn active-toggle" id="wishStarBtn">🌠 Stars <span class="dock-tag" id="starsLabel">On</span></button>
+                <button class="dock-btn" id="petAllCatsBtn">🐾 Pet All Cats</button>
+                <button class="dock-btn active-toggle" id="trailToggleBtn">✨ Trail <span class="dock-tag" id="trailLabel">On</span></button>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <div class="setting-label-row">
+                <span>Graphics Quality</span>
+                <span class="fps-badge" id="fpsDisplay">60 FPS</span>
+            </div>
+            <div class="segmented-control" id="qualityControl">
+                <button class="seg-btn" data-quality="lite">Lite</button>
+                <button class="seg-btn active" data-quality="medium">Medium</button>
+                <button class="seg-btn" data-quality="high">High</button>
+            </div>
+            <p class="setting-hint" id="qualityDesc">
+                Medium: Balanced smooth particles &amp; glow (Recommended).
+            </p>
+        </div>
+
+        <div class="popover-toggles">
+            <button class="pop-toggle-btn active" id="soundToggleBtn">🎵 Chimes: <span id="soundLabel">On</span></button>
+            <button class="pop-toggle-btn" id="autoBloomBtn">🌸 Auto: <span id="autoBloomLabel">Off</span></button>
+            <button class="pop-toggle-btn" id="openFriendshipFromHubBtn">✉ Notes</button>
+        </div>
+
+        <div class="help-list">
+            <div class="help-item"><strong>Spin &amp; Tap Sky:</strong> Drag to rotate the 3D orb; tap anywhere to grow nocturnal blossoms.</div>
+            <div class="help-item"><strong>Tap "Sadeen":</strong> Launches a starlight bloom &amp; shooting star.</div>
+            <div class="help-item"><strong>Play with Cats:</strong> Tap any cat below—or tap <em>Pet All Cats</em>—to hear purrs and floating star notes.</div>
+        </div>
+    </div>
+
+    <!-- Main Interactive Canvas -->
+    <canvas id="gardenCanvas"></canvas>
+
+    <!-- Central Illuminated Name Emblem -->
+    <div class="center-stage">
+        <h1 class="clara-emblem" id="claraEmblem" title="Tap for a starlight bloom">Sadeen</h1>
+        <div class="clara-subtitle">Starlight &amp; Serenity</div>
+    </div>
+
+    <!-- Soft Night Meadow Horizon -->
+    <svg class="night-hill" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,62 Q380,18 760,58 T1440,42 L1440,120 L0,120 Z" fill="#060916" opacity="0.95"/>
+        <path d="M0,84 Q520,44 1020,78 T1440,62 L1440,120 L0,120 Z" fill="#04060f"/>
+    </svg>
+
+    <!-- Three Cute Interactive Cats at the Bottom -->
+    <div class="cats-stage">
+        <!-- Left Cat: Curled Up Sleeping Peacefully -->
+        <div class="cat-unit sleepy-cat" id="catLeft" title="Tap sleepy stargazer">
+            <div class="cat-toast" id="toastLeft">Zzz... ☾</div>
+            <svg viewBox="0 0 150 120" width="100%" height="100%">
+                <g class="anim-breathe">
+                    <ellipse cx="76" cy="85" rx="48" ry="26" fill="#283552" stroke="#64748b" stroke-width="1.2"/>
+                    <path d="M34 92 Q68 112 115 96 Q123 92 117 86 Q76 100 40 84 Z" fill="#3b4d75" stroke="#64748b" stroke-width="1"/>
+                    <circle cx="54" cy="74" r="24" fill="#283552" stroke="#64748b" stroke-width="1.2"/>
+                    <path d="M35 58 L32 36 L50 50 Z" fill="#283552" stroke="#64748b" stroke-width="1.2"/>
+                    <path d="M73 58 L76 36 L58 50 Z" fill="#283552" stroke="#64748b" stroke-width="1.2"/>
+                    <path d="M42 74 Q47 78 52 74" fill="none" stroke="#f3d59b" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M58 74 Q63 78 68 74" fill="none" stroke="#f3d59b" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="55" cy="79" r="2" fill="#94a3b8"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Center Cat: Curious Ivory & Lavender Kitten Watching Cursor/Star Ball -->
+        <div class="cat-unit" id="catCenter" title="Pet curious kitten">
+            <div class="cat-toast" id="toastCenter">Hello Sadeen! ✦</div>
+            <svg viewBox="0 0 150 150" width="100%" height="100%">
+                <defs>
+                    <radialGradient id="ivoryCoat" cx="50%" cy="38%" r="62%">
+                        <stop offset="0%" stop-color="#f8f9fa"/>
+                        <stop offset="72%" stop-color="#e2e8f0"/>
+                        <stop offset="100%" stop-color="#cbd5e1"/>
+                    </radialGradient>
+                </defs>
+                <path class="anim-tail-left" d="M38 118 Q13 94 24 72 Q30 62 35 72 Q29 92 45 112 Z" fill="url(#ivoryCoat)" stroke="#94a3b8" stroke-width="1.2"/>
+                <g class="anim-breathe">
+                    <ellipse cx="75" cy="118" rx="35" ry="29" fill="url(#ivoryCoat)"/>
+                    <path d="M53 94 Q75 103 97 94" fill="none" stroke="#c8b6ff" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="75" cy="99" r="4" fill="#f3d59b"/>
+                    <path d="M40 56 L34 22 L64 42 Z" fill="url(#ivoryCoat)" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+                    <path d="M43 51 L39 29 L58 43 Z" fill="#c8b6ff"/>
+                    <g class="anim-ear">
+                        <path d="M110 56 L116 22 L86 42 Z" fill="url(#ivoryCoat)" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+                        <path d="M107 51 L111 29 L92 43 Z" fill="#c8b6ff"/>
+                    </g>
+                    <ellipse cx="75" cy="68" rx="37" ry="30" fill="url(#ivoryCoat)"/>
+                    <circle cx="97" cy="41" r="5" fill="#f8f9fa"/>
+                    <circle cx="97" cy="41" r="2.2" fill="#f3d59b"/>
+                    <g class="anim-eyes" id="centerCatEyes">
+                        <ellipse cx="58" cy="66" rx="5.5" ry="6.5" fill="#1e293b"/>
+                        <circle id="pupilLeft" cx="58" cy="65" r="2.2" fill="#ffffff"/>
+                        <ellipse cx="92" cy="66" rx="5.5" ry="6.5" fill="#1e293b"/>
+                        <circle id="pupilRight" cx="92" cy="65" r="2.2" fill="#ffffff"/>
+                    </g>
+                    <path d="M72 73 L78 73 L75 76 Z" fill="#94a3b8"/>
+                    <path d="M75 76 Q70 80.5 66 78 M75 76 Q80 80.5 84 78" fill="none" stroke="#475569" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="M42 70 L28 67 M42 75 L27 76 M108 70 L122 67 M108 75 L123 76" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+                    <ellipse cx="62" cy="140" rx="9.5" ry="6.5" fill="#f8f9fa" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <ellipse cx="88" cy="140" rx="9.5" ry="6.5" fill="#f8f9fa" stroke="#cbd5e1" stroke-width="1.2"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Right Cat: Playful Midnight Kitten Reaching Toward Fireflies -->
+        <div class="cat-unit" id="catRight" title="Pet playful kitten">
+            <div class="cat-toast" id="toastRight">Meow~ ✦</div>
+            <svg viewBox="0 0 150 150" width="100%" height="100%">
+                <defs>
+                    <radialGradient id="midnightCoat" cx="50%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#263450"/>
+                        <stop offset="65%" stop-color="#151e32"/>
+                        <stop offset="100%" stop-color="#0b1120"/>
+                    </radialGradient>
+                </defs>
+                <path class="anim-tail-right" d="M112 118 Q138 92 126 70 Q120 60 115 70 Q122 90 105 112 Z" fill="url(#midnightCoat)" stroke="#64748b" stroke-width="1.1"/>
+                <g class="anim-breathe">
+                    <ellipse cx="75" cy="118" rx="35" ry="29" fill="url(#midnightCoat)" stroke="#475569" stroke-width="1.2"/>
+                    <path d="M53 94 Q75 103 97 94" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="75" cy="99" r="4.2" fill="#f3d59b"/>
+                    <path d="M40 56 L34 22 L64 42 Z" fill="url(#midnightCoat)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+                    <path d="M43 51 L39 29 L58 43 Z" fill="#475569"/>
+                    <g class="anim-ear">
+                        <path d="M110 56 L116 22 L86 42 Z" fill="url(#midnightCoat)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+                        <path d="M107 51 L111 29 L92 43 Z" fill="#475569"/>
+                    </g>
+                    <ellipse cx="75" cy="68" rx="37" ry="30" fill="url(#midnightCoat)" stroke="#475569" stroke-width="1.2"/>
+                    <g class="anim-eyes">
+                        <ellipse cx="58" cy="66" rx="5.8" ry="6.6" fill="#f3d59b"/>
+                        <ellipse cx="58" cy="66" rx="2.6" ry="5.4" fill="#0f172a"/>
+                        <circle cx="55.5" cy="63" r="2" fill="#ffffff"/>
+                        <ellipse cx="92" cy="66" rx="5.8" ry="6.6" fill="#f3d59b"/>
+                        <ellipse cx="92" cy="66" rx="2.6" ry="5.4" fill="#0f172a"/>
+                        <circle cx="89.5" cy="63" r="2" fill="#ffffff"/>
+                    </g>
+                    <path d="M72 73 L78 73 L75 76 Z" fill="#94a3b8"/>
+                    <path d="M75 76 Q70 80.5 66 78 M75 76 Q80 80.5 84 78" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M42 70 L28 67 M42 75 L27 76 M108 70 L122 67 M108 75 L123 76" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- Playful Reaching Left Paw -->
+                    <g class="anim-paw">
+                        <ellipse cx="46" cy="106" rx="8.5" ry="12" transform="rotate(-25 46 106)" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+                    </g>
+                    <ellipse cx="86" cy="140" rx="9.5" ry="6.5" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Friendship Note Modal -->
+    <div class="overlay-backdrop" id="friendshipBackdrop">
+        <div class="note-card">
+            <div class="note-pill">✦ A Note of Friendship ✦</div>
+            <p class="note-message" id="friendshipQuoteText">
+                "True friendship is like the stars—you don’t always have to see them to know they’re always there for you, Sadeen."
+            </p>
+            <div class="note-sign">For Sadeen</div>
+            <div class="note-actions">
+                <button class="action-btn" id="nextQuoteBtn">Next Note ↻</button>
+                <button class="action-btn" id="sendSparkleNoteBtn">Send Sparkle ✦</button>
+                <button class="action-btn secondary" id="copyQuoteBtn">Copy Note</button>
+                <button class="action-btn secondary" id="closeFriendshipBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Clara — Ultra-Smooth Nocturnal Celestial Garden
+         * 100% English UI | Pre-rendered Offscreen Glow Sprites for Locked 60 FPS
+         */
+        const canvas = document.getElementById('gardenCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        // Quality Presets (Lite, Medium, High)
+        const QUALITY_PRESETS = {
+            lite: {
+                dpr: 1,
+                sphereNodes: 130,
+                ringNodes: 36,
+                starCount: 55,
+                fireflyCount: 12,
+                maxBlooms: 20,
+                maxDust: 45,
+                aurora: false,
+                desc: 'Lite: Ultra-fast 60 FPS for older phones & battery saving.'
+            },
+            medium: {
+                dpr: 1.5,
+                sphereNodes: 220,
+                ringNodes: 52,
+                starCount: 95,
+                fireflyCount: 22,
+                maxBlooms: 34,
+                maxDust: 85,
+                aurora: false,
+                desc: 'Medium: Balanced smooth particles & glow (Recommended).'
+            },
+            high: {
+                dpr: 2,
+                sphereNodes: 340,
+                ringNodes: 76,
+                starCount: 150,
+                fireflyCount: 36,
+                maxBlooms: 52,
+                maxDust: 140,
+                aurora: true,
+                desc: 'High: Rich starfield, aurora ribbons & detailed blossoms.'
+            }
+        };
+
+        let currentQuality = 'medium';
+        let soundEnabled = true;
+        let autoBloomEnabled = false;
+        let starsEnabled = true;
+        let trailEnabled = true;
+        let lastAutoBloomTime = 0;
+        let lastTrailSpawnTime = 0;
+
+        // Friendship Notes Collection
+        const FRIENDSHIP_QUOTES = [
+            "True friendship is like the stars—you don’t always have to see them to know they’re always there for you, Sadeen.",
+            "Some people make the world feel calmer, brighter, and kinder just by being themselves. Thank you for being that friend, Sadeen.",
+            "Through quiet nights and busy days, a good friend is the steady light that makes every journey better.",
+            "Here’s to endless laughter, late-night talks, and a friendship that shines brighter every year, Sadeen.",
+            "Distance or time never dims a genuine bond—wishing you peace, joy, and starlight always."
+        ];
+        let quoteIndex = 0;
+
+        // Gentle Web Audio Music-Box Chimes (Zero external audio files)
+        let audioCtx = null;
+        function playChime(pitchMultiplier = 1) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+                const baseFreq = notes[Math.floor(Math.random() * notes.length)] * pitchMultiplier;
+                const now = audioCtx.currentTime;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(baseFreq, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.68);
+            } catch (e) {
+                // Ignore audio restriction errors
+            }
+        }
+
+        // Pre-rendered Offscreen Radial Glow Sprites for 60 FPS Performance
+        const glowSprites = {};
+        function createGlowSprite(colorHex, size = 64) {
+            const off = document.createElement('canvas');
+            off.width = size;
+            off.height = size;
+            const octx = off.getContext('2d');
+            const half = size * 0.5;
+            const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.25, colorHex);
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            octx.fillStyle = grad;
+            octx.fillRect(0, 0, size, size);
+            return off;
+        }
+
+        function initGlowSprites() {
+            glowSprites.lavender = createGlowSprite('rgba(200, 182, 255, 0.85)', 64);
+            glowSprites.gold = createGlowSprite('rgba(243, 213, 155, 0.9)', 64);
+            glowSprites.sky = createGlowSprite('rgba(147, 197, 253, 0.85)', 64);
+            glowSprites.ivory = createGlowSprite('rgba(248, 249, 250, 0.9)', 64);
+        }
+
+        function applyCanvasResolution() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, QUALITY_PRESETS[currentQuality].dpr);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        // Customization States
+        const SKY_THEMES = [
+            { id: 'midnight', name: 'Lavender', className: '' },
+            { id: 'aurora', name: 'Aurora', className: 'theme-aurora' },
+            { id: 'mist', name: 'Star Mist', className: 'theme-mist' },
+            { id: 'gold', name: 'Starlight Gold', className: 'theme-gold' },
+            { id: 'rose', name: 'Twilight', className: 'theme-rose' }
+        ];
+        let themeIndex = 0;
+
+        const ORB_STYLES = ['Sphere', 'Crown', 'Galaxy', 'Spiral'];
+        let orbStyleIndex = 0;
+
+        const FLOWER_STYLES = ['Lotus', 'Star', 'Peony', 'Sakura'];
+        let flowerStyleIndex = 0;
+
+        // 3D Rotation & Interaction State
+        let rotY = 0;
+        let rotX = 0.16;
+        let isDragging = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+        let pointerDownTime = 0;
+        let pointerDownPos = { x: 0, y: 0 };
+        let cursorPos = { x: width / 2, y: height * 0.4 };
+        let time = 0;
+
+        // Collections
+        const celestialNodes = [];
+        const stars = [];
+        const fireflies = [];
+        const shootingStars = [];
+        const blooms = [];
+        const dustParticles = [];
+        let starBall = null;
+
+        // Calm Nocturnal Flower Themes
+        const FLOWER_THEMES = [
+            { petal: '#c8b6ff', inner: '#ede9fe', center: '#f3d59b', leaf: '#6ee7b7' },
+            { petal: '#f8f9fa', inner: '#e2e8f0', center: '#fbbf24', leaf: '#6ee7b7' },
+            { petal: '#f3d59b', inner: '#fef3c7', center: '#c8b6ff', leaf: '#34d399' },
+            { petal: '#93c5fd', inner: '#dbeafe', center: '#fde68a', leaf: '#6ee7b7' }
+        ];
+
+        function rebuildSceneObjects() {
+            const preset = QUALITY_PRESETS[currentQuality];
+
+            // 1. Background Stars
+            stars.length = 0;
+            const starSprites = [glowSprites.ivory, glowSprites.lavender, glowSprites.gold, glowSprites.sky];
+            for (let i = 0; i < preset.starCount; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height * 0.88,
+                    size: Math.random() * 2.2 + 0.9,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.015 + Math.random() * 0.025,
+                    sprite: starSprites[i % starSprites.length]
+                });
+            }
+
+            // 2. Gentle Drifting Fireflies
+            fireflies.length = 0;
+            for (let i = 0; i < preset.fireflyCount; i++) {
+                fireflies.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height * 0.85,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    size: Math.random() * 4 + 3,
+                    phase: Math.random() * Math.PI * 2,
+                    sprite: i % 2 === 0 ? glowSprites.gold : glowSprites.lavender
+                });
+            }
+
+            // 3. 3D Celestial Formation (Sphere / Crown / Galaxy / Spiral)
+            celestialNodes.length = 0;
+            const totalSphere = preset.sphereNodes;
+            const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+            const orbMode = ORB_STYLES[orbStyleIndex];
+
+            for (let i = 0; i < totalSphere; i++) {
+                const frac = i / Math.max(1, totalSphere - 1);
+                const isBlossom = i % 22 === 0;
+                let nx = 0, ny = 0, nz = 0;
+
+                if (orbMode === 'Sphere') {
+                    const y = 1 - frac * 2;
+                    const rAtY = Math.sqrt(1 - y * y);
+                    const theta = goldenAngle * i;
+                    nx = Math.cos(theta) * rAtY * 135;
+                    ny = y * 135;
+                    nz = Math.sin(theta) * rAtY * 135;
+                } else if (orbMode === 'Crown') {
+                    const angle = frac * Math.PI * 2 * 3;
+                    const radius = 148 + Math.sin(angle * 3) * 18;
+                    nx = Math.cos(angle) * radius;
+                    ny = Math.sin(angle * 4) * 38 - 10;
+                    nz = Math.sin(angle) * radius;
+                } else if (orbMode === 'Galaxy') {
+                    const arm = i % 3;
+                    const armDist = Math.pow(frac, 0.75) * 185;
+                    const angle = armDist * 0.032 + (arm * Math.PI * 2) / 3;
+                    nx = Math.cos(angle) * armDist;
+                    ny = (Math.random() - 0.5) * 26 * (1 - frac * 0.5);
+                    nz = Math.sin(angle) * armDist;
+                } else {
+                    // Spiral Helix
+                    const t = frac * Math.PI * 8;
+                    const radius = 65 + Math.sin(frac * Math.PI) * 95;
+                    nx = Math.cos(t) * radius;
+                    ny = (frac - 0.5) * 230;
+                    nz = Math.sin(t) * radius;
+                }
+
+                celestialNodes.push({
+                    x: nx,
+                    y: ny,
+                    z: nz,
+                    size: isBlossom ? 6 : 2.6,
+                    isBlossom,
+                    themeIdx: i % FLOWER_THEMES.length,
+                    sprite: i % 3 === 0 ? glowSprites.gold : (i % 2 === 0 ? glowSprites.lavender : glowSprites.ivory),
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            for (let ring = 0; ring < 2; ring++) {
+                const count = preset.ringNodes;
+                const tilt = ring === 0 ? 0.46 : -0.46;
+                const radius = ring === 0 ? 174 : 194;
+
+                for (let j = 0; j < count; j++) {
+                    const angle = (j / count) * Math.PI * 2;
+                    const rx = Math.cos(angle) * radius;
+                    const rz = Math.sin(angle) * radius;
+                    const isBlossom = j % 14 === 0;
+
+                    celestialNodes.push({
+                        x: rx,
+                        y: rz * Math.sin(tilt),
+                        z: rz * Math.cos(tilt),
+                        size: isBlossom ? 5.5 : 2.3,
+                        isBlossom,
+                        themeIdx: (j + ring) % FLOWER_THEMES.length,
+                        sprite: ring === 0 ? glowSprites.gold : glowSprites.sky,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+        }
+
+        // Fast, Multi-Style Vector Blossom Renderer
+        function drawBlossom(x, y, radius, scale, rotation, theme, styleName = FLOWER_STYLES[flowerStyleIndex]) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            const s = Math.max(0.02, scale);
+            ctx.scale(s, s);
+
+            if (styleName === 'Star') {
+                // 6-Point Starlight Blossom
+                ctx.fillStyle = theme.petal;
+                for (let p = 0; p < 6; p++) {
+                    ctx.save();
+                    ctx.rotate((p * Math.PI * 2) / 6);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(radius * 0.48, -radius * 0.16);
+                    ctx.lineTo(radius * 1.05, 0);
+                    ctx.lineTo(radius * 0.48, radius * 0.16);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+            } else if (styleName === 'Peony') {
+                // Layered Fluffy Crystal Peony
+                ctx.fillStyle = theme.petal;
+                for (let p = 0; p < 8; p++) {
+                    ctx.save();
+                    ctx.rotate((p * Math.PI * 2) / 8);
+                    ctx.beginPath();
+                    ctx.arc(radius * 0.46, 0, radius * 0.42, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = theme.inner;
+                for (let p = 0; p < 6; p++) {
+                    ctx.save();
+                    ctx.rotate((p * Math.PI * 2) / 6 + 0.3);
+                    ctx.beginPath();
+                    ctx.arc(radius * 0.26, 0, radius * 0.28, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            } else if (styleName === 'Sakura') {
+                // 5-Petal Notched Night Sakura
+                ctx.fillStyle = theme.petal;
+                for (let p = 0; p < 5; p++) {
+                    ctx.save();
+                    ctx.rotate((p * Math.PI * 2) / 5);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(radius * 0.55, -radius * 0.42, radius * 0.96, -radius * 0.12);
+                    ctx.lineTo(radius * 0.78, 0);
+                    ctx.lineTo(radius * 0.96, radius * 0.12);
+                    ctx.quadraticCurveTo(radius * 0.55, radius * 0.42, 0, 0);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            } else {
+                // Classic Moon Lotus
+                ctx.fillStyle = theme.petal;
+                for (let p = 0; p < 5; p++) {
+                    ctx.save();
+                    ctx.rotate((p * Math.PI * 2) / 5);
+                    ctx.beginPath();
+                    ctx.ellipse(radius * 0.5, 0, radius * 0.5, radius * 0.28, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = theme.inner;
+                for (let p = 0; p < 5; p++) {
+                    ctx.save();
+                    ctx.rotate((p * Math.PI * 2) / 5 + Math.PI / 5);
+                    ctx.beginPath();
+                    ctx.ellipse(radius * 0.32, 0, radius * 0.32, radius * 0.18, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // Golden Center
+            ctx.fillStyle = theme.center;
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // Spawn Flower & Stardust
+        function spawnBloom(x, y, burst = false) {
+            const preset = QUALITY_PRESETS[currentQuality];
+            const count = burst ? 7 : 1;
+
+            for (let i = 0; i < count; i++) {
+                if (blooms.length >= preset.maxBlooms) {
+                    blooms.shift();
+                }
+                const ox = burst ? (Math.random() - 0.5) * 165 : 0;
+                const oy = burst ? (Math.random() - 0.5) * 140 : 0;
+                blooms.push({
+                    x: x + ox,
+                    y: y + oy,
+                    radius: Math.random() * 10 + 14,
+                    progress: 0,
+                    alpha: 1,
+                    fading: false,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.015,
+                    bobPhase: Math.random() * Math.PI * 2,
+                    style: FLOWER_STYLES[flowerStyleIndex],
+                    theme: FLOWER_THEMES[Math.floor(Math.random() * FLOWER_THEMES.length)]
+                });
+            }
+
+            const sparkCount = burst ? 22 : 7;
+            for (let s = 0; s < sparkCount; s++) {
+                if (dustParticles.length >= preset.maxDust) {
+                    dustParticles.shift();
+                }
+                const ang = Math.random() * Math.PI * 2;
+                const spd = Math.random() * 2.4 + 0.7;
+                dustParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 0.6,
+                    size: Math.random() * 6 + 4,
+                    life: 1,
+                    sprite: s % 2 === 0 ? glowSprites.gold : glowSprites.lavender
+                });
+            }
+
+            playChime(burst ? 1.15 : 1);
+        }
+
+        // Celebratory Sparkle Boom! Firework Cascade
+        function triggerSparkleBoom() {
+            const preset = QUALITY_PRESETS[currentQuality];
+            const cx = width * (0.28 + Math.random() * 0.44);
+            const cy = height * (0.22 + Math.random() * 0.24);
+
+            spawnBloom(cx, cy, true);
+            spawnShootingStar();
+
+            const ringCount = preset.maxDust > 60 ? 34 : 20;
+            const spriteCycle = [glowSprites.gold, glowSprites.lavender, glowSprites.sky, glowSprites.ivory];
+            for (let i = 0; i < ringCount; i++) {
+                if (dustParticles.length >= preset.maxDust) {
+                    dustParticles.shift();
+                }
+                const angle = (i / ringCount) * Math.PI * 2;
+                const speed = 2.2 + (i % 3) * 1.15;
+                dustParticles.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 7 + (i % 3) * 2,
+                    life: 1.15,
+                    sprite: spriteCycle[i % spriteCycle.length]
+                });
+            }
+            playChime(1.32);
+        }
+
+        function spawnShootingStar() {
+            shootingStars.push({
+                x: Math.random() * width * 0.75 + width * 0.15,
+                y: Math.random() * height * 0.26,
+                vx: -(Math.random() * 6 + 6),
+                vy: Math.random() * 2.5 + 2,
+                life: 1
+            });
+        }
+
+        // Update Center Cat Pupils to Track Pointer or Star Ball
+        function updateCatEyeTracking() {
+            const targetX = starBall ? starBall.x : cursorPos.x;
+            const targetY = starBall ? starBall.y : cursorPos.y;
+            const dx = Math.max(-2.2, Math.min(2.2, (targetX - width / 2) / (width * 0.25)));
+            const dy = Math.max(-2.0, Math.min(2.0, (targetY - height * 0.85) / (height * 0.35)));
+
+            const pL = document.getElementById('pupilLeft');
+            const pR = document.getElementById('pupilRight');
+            if (pL && pR) {
+                pL.setAttribute('cx', (58 + dx).toFixed(1));
+                pL.setAttribute('cy', (65 + dy).toFixed(1));
+                pR.setAttribute('cx', (92 + dx).toFixed(1));
+                pR.setAttribute('cy', (65 + dy).toFixed(1));
+            }
+        }
+
+        // FPS Monitor
+        let frameCount = 0;
+        let lastFpsUpdate = performance.now();
+        const fpsDisplay = document.getElementById('fpsDisplay');
+
+        // Main 60FPS Animation Loop
+        function animate(now) {
+            frameCount++;
+            if (now - lastFpsUpdate >= 600) {
+                const fps = Math.min(60, Math.round((frameCount * 1000) / (now - lastFpsUpdate)));
+                if (fpsDisplay) fpsDisplay.textContent = `${fps} FPS`;
+                frameCount = 0;
+                lastFpsUpdate = now;
+            }
+
+            time += 0.02;
+            const preset = QUALITY_PRESETS[currentQuality];
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Optional High-Mode Subtle Aurora Ribbon
+            if (preset.aurora) {
+                const grad = ctx.createLinearGradient(0, height * 0.1, width, height * 0.45);
+                grad.addColorStop(0, 'rgba(200, 182, 255, 0)');
+                grad.addColorStop(0.5, 'rgba(147, 197, 253, 0.045)');
+                grad.addColorStop(1, 'rgba(243, 213, 155, 0)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height * 0.65);
+            }
+
+            // 1. Twinkling Background Stars (Pre-rendered Glow Sprites)
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                s.phase += s.speed;
+                const alpha = 0.25 + Math.sin(s.phase) * 0.35;
+                if (alpha <= 0.05) continue;
+                ctx.globalAlpha = alpha;
+                const d = s.size * 5;
+                ctx.drawImage(s.sprite, s.x - d * 0.5, s.y - d * 0.5, d, d);
+            }
+            ctx.globalAlpha = 1;
+
+            // 2. Fireflies & Shooting Stars
+            if (starsEnabled) {
+                if (Math.random() < 0.007) spawnShootingStar();
+
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const ss = shootingStars[i];
+                    ss.x += ss.vx;
+                    ss.y += ss.vy;
+                    ss.life -= 0.02;
+                    if (ss.life <= 0) {
+                        shootingStars.splice(i, 1);
+                        continue;
+                    }
+                    ctx.strokeStyle = `rgba(243, 213, 155, ${ss.life})`;
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(ss.x, ss.y);
+                    ctx.lineTo(ss.x - ss.vx * 7, ss.y - ss.vy * 7);
+                    ctx.stroke();
+                }
+
+                for (let i = 0; i < fireflies.length; i++) {
+                    const f = fireflies[i];
+                    f.x += f.vx + Math.sin(time + f.phase) * 0.22;
+                    f.y += f.vy + Math.cos(time * 0.8 + f.phase) * 0.18;
+
+                    if (f.x < -10) f.x = width + 10;
+                    if (f.x > width + 10) f.x = -10;
+                    if (f.y < -10) f.y = height * 0.86;
+                    if (f.y > height * 0.88) f.y = 10;
+
+                    const alpha = Math.max(0.12, 0.35 + Math.sin(time * 2.2 + f.phase) * 0.35);
+                    ctx.globalAlpha = alpha;
+                    const d = f.size * 3.2;
+                    ctx.drawImage(f.sprite, f.x - d * 0.5, f.y - d * 0.5, d, d);
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            // 3. Auto-Bloom Mode
+            if (autoBloomEnabled && now - lastAutoBloomTime > 2000) {
+                lastAutoBloomTime = now;
+                spawnBloom(width * 0.18 + Math.random() * width * 0.64, height * 0.18 + Math.random() * height * 0.42, false);
+            }
+
+            // 4. Central 3D Celestial Formation
+            if (!isDragging) {
+                rotY += 0.0042;
+            }
+
+            const scaleFactor = Math.min(width, height) / 580;
+            const cx = width * 0.5;
+            const cy = height * 0.42;
+            const fov = 520;
+
+            const cosY = Math.cos(rotY);
+            const sinY = Math.sin(rotY);
+            const cosX = Math.cos(rotX);
+            const sinX = Math.sin(rotX);
+
+            const projected = [];
+            for (let i = 0; i < celestialNodes.length; i++) {
+                const n = celestialNodes[i];
+                const nx = n.x * scaleFactor;
+                const ny = n.y * scaleFactor;
+                const nz = n.z * scaleFactor;
+
+                const x1 = nx * cosY - nz * sinY;
+                const z1 = nz * cosY + nx * sinY;
+                const y2 = ny * cosX - z1 * sinX;
+                const z2 = z1 * cosX + ny * sinX;
+
+                const persp = fov / (fov + z2 + 160);
+                projected.push({
+                    sx: cx + x1 * persp,
+                    sy: cy + y2 * persp,
+                    z: z2,
+                    persp,
+                    n
+                });
+            }
+
+            projected.sort((a, b) => b.z - a.z);
+
+            for (let i = 0; i < projected.length; i++) {
+                const item = projected[i];
+                const n = item.n;
+                const depthAlpha = Math.min(0.95, Math.max(0.18, (240 - item.z) / 380));
+
+                if (n.isBlossom) {
+                    ctx.globalAlpha = depthAlpha;
+                    drawBlossom(
+                        item.sx,
+                        item.sy,
+                        n.size * item.persp * 1.35,
+                        1,
+                        rotY + n.phase,
+                        FLOWER_THEMES[n.themeIdx]
+                    );
+                } else {
+                    const pulse = 0.72 + Math.sin(time * 2.4 + n.phase) * 0.28;
+                    ctx.globalAlpha = depthAlpha * pulse;
+                    const d = n.size * item.persp * 5.2;
+                    ctx.drawImage(n.sprite, item.sx - d * 0.5, item.sy - d * 0.5, d, d);
+                }
+            }
+            ctx.globalAlpha = 1;
+
+            // 5. User-Spawned Blooming Flowers
+            for (let i = blooms.length - 1; i >= 0; i--) {
+                const b = blooms[i];
+                if (b.progress < 1) {
+                    b.progress = Math.min(1, b.progress + 0.045);
+                }
+                b.rot += b.rotSpeed;
+                const bobY = Math.sin(time * 1.5 + b.bobPhase) * 2.5;
+
+                if (b.fading) {
+                    b.alpha -= 0.035;
+                    if (b.alpha <= 0) {
+                        blooms.splice(i, 1);
+                        continue;
+                    }
+                }
+
+                ctx.globalAlpha = b.alpha;
+                drawBlossom(b.x, b.y + bobY, b.radius, b.progress, b.rot, b.theme, b.style);
+            }
+            ctx.globalAlpha = 1;
+
+            // 6. Floating Interactive Star Ball (Toy for the Cats)
+            if (starBall) {
+                starBall.vy += 0.14; // Gentle moon gravity
+                starBall.x += starBall.vx;
+                starBall.y += starBall.vy;
+                starBall.rot += starBall.vx * 0.04;
+
+                const floorY = height - 85;
+                if (starBall.y > floorY) {
+                    starBall.y = floorY;
+                    starBall.vy = -Math.abs(starBall.vy) * 0.82;
+                    if (Math.abs(starBall.vy) < 1.5) starBall.vy = -4.2;
+                    playChime(1.3);
+                }
+                if (starBall.x < 30 || starBall.x > width - 30) {
+                    starBall.vx *= -1;
+                }
+
+                starBall.life -= 0.0012;
+                if (starBall.life <= 0) {
+                    starBall = null;
+                } else {
+                    ctx.globalAlpha = Math.min(1, starBall.life * 2);
+                    ctx.drawImage(glowSprites.gold, starBall.x - 34, starBall.y - 34, 68, 68);
+                    drawBlossom(starBall.x, starBall.y, 13, 1, starBall.rot, FLOWER_THEMES[2]);
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            // 7. Stardust & Cat Reaction Particles
+            for (let i = dustParticles.length - 1; i >= 0; i--) {
+                const dp = dustParticles[i];
+                dp.x += dp.vx;
+                dp.y += dp.vy;
+                dp.life -= 0.018;
+
+                if (dp.life <= 0) {
+                    dustParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.globalAlpha = dp.life;
+                if (dp.label) {
+                    ctx.fillStyle = '#f3d59b';
+                    ctx.font = `600 ${Math.floor(dp.size + 8)}px 'Plus Jakarta Sans', sans-serif`;
+                    ctx.fillText(dp.label, dp.x, dp.y);
+                } else {
+                    const d = dp.size * 3.5;
+                    ctx.drawImage(dp.sprite, dp.x - d * 0.5, dp.y - d * 0.5, d, d);
+                }
+            }
+            ctx.globalAlpha = 1;
+
+            updateCatEyeTracking();
+            requestAnimationFrame(animate);
+        }
+
+        // Pointer / Touch Drag & Tap Interactions
+        canvas.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+            pointerDownTime = performance.now();
+            pointerDownPos = { x: e.clientX, y: e.clientY };
+            cursorPos = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            cursorPos = { x: e.clientX, y: e.clientY };
+            const now = performance.now();
+            if (trailEnabled && now - lastTrailSpawnTime > 28) {
+                lastTrailSpawnTime = now;
+                const preset = QUALITY_PRESETS[currentQuality];
+                if (dustParticles.length < preset.maxDust) {
+                    dustParticles.push({
+                        x: e.clientX + (Math.random() - 0.5) * 6,
+                        y: e.clientY + (Math.random() - 0.5) * 6,
+                        vx: (Math.random() - 0.5) * 0.6,
+                        vy: (Math.random() - 0.5) * 0.6 - 0.25,
+                        size: isDragging ? 5.2 : 3.6,
+                        life: 0.72,
+                        sprite: Math.random() > 0.4 ? glowSprites.lavender : glowSprites.gold
+                    });
+                }
+            }
+            if (!isDragging) return;
+            const dx = e.clientX - lastPointerX;
+            const dy = e.clientY - lastPointerY;
+            rotY += dx * 0.007;
+            rotX = Math.max(-0.85, Math.min(0.85, rotX + dy * 0.005));
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+        });
+
+        window.addEventListener('pointerup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const elapsed = performance.now() - pointerDownTime;
+            const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+            if (elapsed < 300 && dist < 14) {
+                spawnBloom(e.clientX, e.clientY, false);
+            }
+        });
+
+        // Cat Interactions
+        const triggerCatLeft = bindCatInteraction('catLeft', 'toastLeft', ['Zzz... ☾', '*Soft purr* ✦', 'Dreaming of stars...']);
+        const triggerCatCenter = bindCatInteraction('catCenter', 'toastCenter', ['Purr~ ♪', 'Hello Sadeen! ✦', 'Meow~ ✧']);
+        const triggerCatRight = bindCatInteraction('catRight', 'toastRight', ['Meow~ ♫', 'Catching stars! ✦', 'Purr purr~ ♪']);
+
+        function bindCatInteraction(catId, toastId, messages) {
+            const catEl = document.getElementById(catId);
+            const toastEl = document.getElementById(toastId);
+            let timer = null;
+
+            const react = () => {
+                const rect = catEl.getBoundingClientRect();
+                const cx = rect.left + rect.width * 0.5;
+                const cy = rect.top + 18;
+
+                toastEl.textContent = messages[Math.floor(Math.random() * messages.length)];
+                toastEl.classList.add('visible');
+                clearTimeout(timer);
+                timer = setTimeout(() => toastEl.classList.remove('visible'), 2000);
+
+                const symbols = ['♪', '♫', '✦', '✧'];
+                for (let i = 0; i < 6; i++) {
+                    dustParticles.push({
+                        x: cx + (Math.random() - 0.5) * 40,
+                        y: cy,
+                        vx: (Math.random() - 0.5) * 1.6,
+                        vy: -(Math.random() * 1.8 + 1.1),
+                        size: 7,
+                        life: 1,
+                        label: i % 2 === 0 ? symbols[i % symbols.length] : null,
+                        sprite: glowSprites.gold
+                    });
+                }
+
+                spawnBloom(cx + (Math.random() - 0.5) * 80, cy - 55, false);
+            };
+
+            catEl.addEventListener('click', (e) => {
+                e.stopPropagation();
+                react();
+            });
+
+            return react;
+        }
+
+        // Center Clara Emblem Click
+        document.getElementById('claraEmblem').addEventListener('click', (e) => {
+            e.stopPropagation();
+            spawnBloom(width * 0.5, height * 0.42, true);
+            spawnShootingStar();
+        });
+
+        // Friendship Note Modal Controls
+        const friendshipBackdrop = document.getElementById('friendshipBackdrop');
+        const friendshipQuoteText = document.getElementById('friendshipQuoteText');
+        const copyQuoteBtn = document.getElementById('copyQuoteBtn');
+
+        document.getElementById('openFriendshipBtn').addEventListener('click', () => {
+            friendshipBackdrop.classList.add('active');
+            playChime(1.2);
+        });
+
+        document.getElementById('openFriendshipFromHubBtn').addEventListener('click', () => {
+            utilityPopover.classList.remove('open');
+            friendshipBackdrop.classList.add('active');
+            playChime(1.2);
+        });
+
+        document.getElementById('closeFriendshipBtn').addEventListener('click', () => {
+            friendshipBackdrop.classList.remove('active');
+        });
+
+        friendshipBackdrop.addEventListener('click', (e) => {
+            if (e.target === friendshipBackdrop) {
+                friendshipBackdrop.classList.remove('active');
+            }
+        });
+
+        document.getElementById('nextQuoteBtn').addEventListener('click', () => {
+            friendshipQuoteText.style.opacity = '0';
+            setTimeout(() => {
+                quoteIndex = (quoteIndex + 1) % FRIENDSHIP_QUOTES.length;
+                friendshipQuoteText.textContent = `"${FRIENDSHIP_QUOTES[quoteIndex]}"`;
+                friendshipQuoteText.style.opacity = '1';
+                playChime(1.12);
+            }, 200);
+        });
+
+        document.getElementById('sendSparkleNoteBtn').addEventListener('click', () => {
+            friendshipBackdrop.classList.remove('active');
+            triggerSparkleBoom();
+        });
+
+        copyQuoteBtn.addEventListener('click', () => {
+            const textArea = document.createElement('textarea');
+            textArea.value = friendshipQuoteText.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                copyQuoteBtn.textContent = 'Copied ✦';
+                setTimeout(() => { copyQuoteBtn.textContent = 'Copy Note'; }, 1600);
+            } catch (err) {
+                // Fallback ignored
+            }
+            document.body.removeChild(textArea);
+        });
+
+        // Tiny Top-Corner Settings & Help Popover Controls
+        const utilityPopover = document.getElementById('utilityPopover');
+        const utilityToggleBtn = document.getElementById('utilityToggleBtn');
+
+        utilityToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            utilityPopover.classList.toggle('open');
+        });
+
+        document.getElementById('utilityCloseBtn').addEventListener('click', () => {
+            utilityPopover.classList.remove('open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (utilityPopover.classList.contains('open') &&
+                !utilityPopover.contains(e.target) &&
+                !utilityToggleBtn.contains(e.target)) {
+                utilityPopover.classList.remove('open');
+            }
+        });
+
+        // Quality Selector (Lite / Medium / High)
+        const qualityDesc = document.getElementById('qualityDesc');
+        document.querySelectorAll('#qualityControl .seg-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#qualityControl .seg-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentQuality = btn.dataset.quality;
+                qualityDesc.textContent = QUALITY_PRESETS[currentQuality].desc;
+                applyCanvasResolution();
+                rebuildSceneObjects();
+            });
+        });
+
+        // Front-and-Center Main Dock Controls
+        const themeLabel = document.getElementById('themeLabel');
+        document.getElementById('cycleThemeBtn').addEventListener('click', () => {
+            themeIndex = (themeIndex + 1) % SKY_THEMES.length;
+            const nextTheme = SKY_THEMES[themeIndex];
+            document.body.classList.remove('theme-aurora', 'theme-mist', 'theme-gold', 'theme-rose');
+            if (nextTheme.className) {
+                document.body.classList.add(nextTheme.className);
+            }
+            themeLabel.textContent = nextTheme.name;
+            playChime(1.08);
+        });
+
+        const orbLabel = document.getElementById('orbLabel');
+        document.getElementById('cycleOrbBtn').addEventListener('click', () => {
+            orbStyleIndex = (orbStyleIndex + 1) % ORB_STYLES.length;
+            orbLabel.textContent = ORB_STYLES[orbStyleIndex];
+            rebuildSceneObjects();
+            playChime(1.16);
+        });
+
+        const flowerLabel = document.getElementById('flowerLabel');
+        document.getElementById('cycleFlowerBtn').addEventListener('click', () => {
+            flowerStyleIndex = (flowerStyleIndex + 1) % FLOWER_STYLES.length;
+            flowerLabel.textContent = FLOWER_STYLES[flowerStyleIndex];
+            spawnBloom(width * 0.5 + (Math.random() - 0.5) * 120, height * 0.42, false);
+        });
+
+        document.getElementById('sparkleBoomBtn').addEventListener('click', () => {
+            triggerSparkleBoom();
+        });
+
+        document.getElementById('starBallBtn').addEventListener('click', () => {
+            if (starBall) {
+                starBall = null;
+                playChime(0.95);
+                return;
+            }
+            starBall = {
+                x: width * 0.5 + (Math.random() - 0.5) * 140,
+                y: height * 0.22,
+                vx: (Math.random() > 0.5 ? 1 : -1) * 2.5,
+                vy: -2.4,
+                rot: 0,
+                life: 1
+            };
+            playChime(1.35);
+        });
+
+        const wishStarBtn = document.getElementById('wishStarBtn');
+        const starsLabel = document.getElementById('starsLabel');
+        wishStarBtn.addEventListener('click', () => {
+            starsEnabled = !starsEnabled;
+            starsLabel.textContent = starsEnabled ? 'On' : 'Off';
+            wishStarBtn.classList.toggle('active-toggle', starsEnabled);
+            if (starsEnabled) {
+                spawnShootingStar();
+                spawnShootingStar();
+                playChime(1.25);
+            }
+        });
+
+        document.getElementById('petAllCatsBtn').addEventListener('click', () => {
+            triggerCatLeft();
+            setTimeout(triggerCatCenter, 120);
+            setTimeout(triggerCatRight, 240);
+        });
+
+        const trailToggleBtn = document.getElementById('trailToggleBtn');
+        const trailLabel = document.getElementById('trailLabel');
+        trailToggleBtn.addEventListener('click', () => {
+            trailEnabled = !trailEnabled;
+            trailLabel.textContent = trailEnabled ? 'On' : 'Off';
+            trailToggleBtn.classList.toggle('active-toggle', trailEnabled);
+            playChime(1.1);
+        });
+
+        const autoBloomBtn = document.getElementById('autoBloomBtn');
+        const autoBloomLabel = document.getElementById('autoBloomLabel');
+        autoBloomBtn.addEventListener('click', () => {
+            autoBloomEnabled = !autoBloomEnabled;
+            autoBloomLabel.textContent = autoBloomEnabled ? 'On' : 'Off';
+            autoBloomBtn.classList.toggle('active', autoBloomEnabled);
+            if (autoBloomEnabled) {
+                spawnBloom(width * 0.35, height * 0.3, false);
+            }
+        });
+
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        const soundLabel = document.getElementById('soundLabel');
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundLabel.textContent = soundEnabled ? 'On' : 'Off';
+            soundToggleBtn.classList.toggle('active', soundEnabled);
+            if (soundEnabled) playChime(1.2);
+        });
+
+        // Boot on Window Load
+        window.addEventListener('resize', () => {
+            applyCanvasResolution();
+            rebuildSceneObjects();
+        });
+
+        window.onload = function () {
+            initGlowSprites();
+            applyCanvasResolution();
+            rebuildSceneObjects();
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>
